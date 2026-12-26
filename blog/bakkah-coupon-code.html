@@ -110,9 +110,18 @@
   const toast = document.getElementById('toast');
   document.querySelectorAll('.code').forEach(btn => {
     btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.code); } catch (e) {}
+      let ok = false;
+      try { await navigator.clipboard.writeText(btn.dataset.code); ok = true; }
+      catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = btn.dataset.code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      toast.textContent = ok ? 'اننسخ الكود ✅' : 'انسخ الكود يدويًا';
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 1600);
+      setTimeout(() => toast.classList.remove('show'), ok ? 1600 : 2600);
     });
   });
 </script>
