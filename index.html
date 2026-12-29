@@ -1,358 +1,426 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="aD7avvZG9WzFhCawm_RF5YBbqmW1-77aB0osXW-BhoA" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0CVRB4SHCQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0CVRB4SHCQ');
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="aD7avvZG9WzFhCawm_RF5YBbqmW1-77aB0osXW-BhoA">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0CVRB4SHCQ">document.querySelectorAll('.store-head').forEach(h=>h.addEventListener('click',()=>{const s=h.parentElement;s.classList.toggle('open');h.setAttribute('aria-expanded',s.classList.contains('open')); }));
+const wrap=document.getElementById('sheetWrap');let cur={};
+document.querySelectorAll('.show').forEach(b=>b.addEventListener('click',()=>{
+cur=b.dataset;
+document.getElementById('sheetTitle').textContent='كود خصم '+cur.store;
+document.getElementById('sheetCode').textContent=cur.code;
+document.getElementById('sheetQ').textContent='هل كود '+cur.code+' وفر لك المال؟';
+const img=document.getElementById('sheetLogo');
+if(cur.logo){img.src=cur.logo;img.style.display='';}else{img.style.display='none';}
+wrap.classList.add('on');}));
+async function copyCur(){try{await navigator.clipboard.writeText(cur.code);}catch(e){const t=document.createElement('textarea');t.value=cur.code;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e2){}t.remove();}
+toast.textContent='انانسخ الكود ✅';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600);}
+document.getElementById('sheetCode').addEventListener('click',copyCur);
+document.getElementById('sheetGo').addEventListener('click',async()=>{await copyCur();if(cur.url)window.open(cur.url,'_blank','noopener');});
+document.getElementById('sheetClose').addEventListener('click',()=>wrap.classList.remove('on'));
+wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('on');});
+['fbYes','fbNo'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{toast.textContent='شكرًا لملاحظتك 💛';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600);wrap.classList.remove('on');}));
+const sugg=document.getElementById('sugg');
+q.addEventListener('input',()=>{
+ const v=q.value.trim().toLowerCase();
+ if(!v){sugg.classList.remove('on');return;}
+ const hits=cards.filter(c=>c.dataset.search.includes(v)).slice(0,6);
+ sugg.innerHTML=hits.map(c=>'<button data-name="'+c.querySelector('.sname').textContent+'"><span>'+c.querySelector('.sname').textContent+'</span><small>'+c.querySelector('.scount').textContent+'</small></button>').join('');
+ sugg.classList.toggle('on',hits.length>0);
+ sugg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.name;apply();sugg.classList.remove('on');
+  const card=cards.find(c=>c.querySelector('.sname').textContent===b.dataset.name);
+  if(card){card.classList.add('open');card.scrollIntoView({behavior:'smooth',block:'center'});}}));
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))sugg.classList.remove('on');});
 </script>
-<title>فيه كود خصم؟ أكواد خصم نون ونمشي ونايس ون وستايلي وريف ودرعة</title>
-<meta name="description" content="أكواد خصم وكوبونات نون ونمشي ونايس ون وستايلي وريف ودرعة وممزورلد وأوزيه وغيرها. انسخ الكود بضغطة، أو اكتب اسم المتجر في بوت فيه كود خصم؟ على تليقرام.">
-<meta name="keywords" content="كود خصم نون, كود خصم نمشي, كود خصم نايس ون, كود خصم ستايلي, كود خصم ريف, كود خصم درعة, كوبونات, أكواد خصم">
-<meta property="og:title" content="فيه كود خصم؟ أكواد خصم وكوبونات">
-<meta property="og:description" content="قبل ما تدفع اسأل: فيه كود خصم؟ أكواد خصم أشهر المتاجر جاهزة للنسخ بضغطة.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://feehcode.github.io/logo.png">
-<meta property="og:url" content="https://feehcode.github.io/">
-<meta property="og:locale" content="ar_SA">
-<meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://feehcode.github.io/">
-<link rel="icon" href="logo.png">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"فيه كود خصم؟","description":"أكواد خصم وكوبونات للمتاجر السعودية والخليجية","inLanguage":"ar"}
-</script>
+<div class="sheet-wrap" id="sheetWrap"><div class="sheet">
+<button class="close" id="sheetClose">✕</button>
+<img id="sheetLogo" alt="شعار المتجر" style="display:none">
+<h3 id="sheetTitle"></h3><p class="verified">✓ كود جاهز للنسخ</p>
+<div class="dashed" id="sheetCode" title="اضغط للنسخ"></div>
+<button class="go" id="sheetGo">اانسخ الكود وتسوق</button>
+<p id="sheetQ" style="margin:18px 0 0"></p>
+<div class="fb"><button id="fbYes">نعم 👍</button><button id="fbNo">لا 👎</button></div>
+</div></div>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0CVRB4SHCQ');</script>
+<title>كودانة | أكواد خصم وكوبونات المتاجر السعودية 2026</title>
+<meta name="description" content="أكواد خصم وكوبونات نون ونمشي ونايس ون وستايلي وأشهر المتاجر السعودية والخليجية، جاهزة للنسخ بضغطة، مع بوت تليقرام يرد عليك باسم المتجر.">
+<meta property="og:title" content="كودانة | أكواد خصم وكوبونات">
+<meta property="og:description" content="أكواد خصم أشهر المتاجر السعودية جاهزة للنسخ بضغطة.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://feehcode.github.io/logo.webp">
+<meta property="og:url" content="https://feehcode.github.io/"><meta property="og:locale" content="ar_SA">
+<link rel="canonical" href="https://feehcode.github.io/"><link rel="icon" href="/logo.webp">
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-         background:#1b0f33; color:#fff; }
-  header { text-align:center; padding:40px 16px 8px; }
-  header img { width:120px; height:120px; border-radius:28px; }
-  h1 { font-size:2rem; margin:16px 0 6px; }
-  .tag { color:#d9ccff; margin:0 0 20px; }
-  .cta { display:inline-block; background:#ffd23f; color:#1b0f33; font-weight:700;
-          padding:14px 28px; border-radius:999px; text-decoration:none; font-size:1.05rem; }
-  .cta.alt { background:transparent; color:#ffd23f; border:2px solid #ffd23f; margin-inline-start:8px; }
-  .search { display:block; width:min(520px,92%); margin:26px auto 6px; padding:14px 18px;
-             border-radius:999px; border:none; font-size:1rem; text-align:center; }
-  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-          gap:14px; padding:22px 16px 10px; max-width:1100px; margin:0 auto; }
-  .card { background:#2a1850; border:1px solid #452a7d; border-radius:18px;
-           padding:18px 14px; text-align:center; }
-  .card h2 { font-size:1.1rem; margin:0 0 12px; }
-  .code { background:#ffd23f; color:#1b0f33; border:none; cursor:pointer;
-           font-size:1.25rem; font-weight:800; letter-spacing:1px;
-           padding:10px 22px; border-radius:12px; direction:ltr; }
-  .code:active { transform:scale(.97); }
-  .hint { color:#bfa9f2; font-size:.85rem; margin:10px 0 0; }
-  .tip { max-width:760px; margin:18px auto; padding:0 16px; text-align:center; color:#e6dcff; }
-  footer { text-align:center; color:#9d86d9; padding:26px 16px 40px; font-size:.9rem; }
-  .toast { position:fixed; bottom:22px; inset-inline:0; margin:auto; width:fit-content;
-            background:#ffd23f; color:#1b0f33; font-weight:700; padding:10px 22px;
-            border-radius:999px; opacity:0; transition:opacity .25s; pointer-events:none; }
-  .toast.show { opacity:1; }
-</style>
-</head>
-<body>
-<header>
-  <img src="logo.png" alt="شعار فيه كود خصم؟">
-  <h1>فيه كود خصم؟ 🎟️</h1>
-  <p class="tag">قبل ما تدفع اسأل: فيه كود خصم؟ أكواد خصم نون ونمشي ونايس ون وستايلي وريف ودرعة والمزيد.</p>
-  <a class="cta" href="https://t.me/feehcode_bot">جرّب البوت على تليقرام</a>
-  <a class="cta alt" href="https://t.me/feehcode">قناتنا</a>
-  <a class="cta alt" href="/blog/">المدونة</a>
-  <input class="search" id="search" type="search" placeholder="ابحث عن متجر… مثل نون أو Namshi">
-</header>
-<main id="cards">
-      <article class="card" data-search="نون n o o n , ن و ن   ا ل س ع و د ي ة">
-        <h2>كود نون</h2>
-        <button class="code" data-code="AAFV" title="اضغط للنسخ">AAFV</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="نون n o o n , ن و ن   ا ل س ع و د ي ة">
-        <h2>كود نون</h2>
-        <button class="code" data-code="LA604" title="اضغط للنسخ">LA604</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-    <article class="card" data-search="نون n o o n , ن و ن   ا ل س ع و د ي ة">
-        <h2>كود نون</h2>
-        <button class="code" data-code="SSAS" title="اضغط للنسخ">SSAS</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-    <article class="card" data-search="نون n o o n , ن و ن   ا ل س ع و د ي ة">
-        <h2>كود نون</h2>
-        <button class="code" data-code="SMAR" title="اضغط للنسخ">SMAR</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-    <article class="card" data-search="نون n o o n , ن و ن   ا ل س ع و د ي ة">
-        <h2>كود نون</h2>
-        <button class="code" data-code="SAAR" title="اضغط للنسخ">SAAR</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="نايس ون n i c e   o n e , n i c e o n e , ن ا ي س   و ن   ا ل س ع و د ي ة">
-        <h2>كود نايس ون</h2>
-        <button class="code" data-code="VV80" title="اضغط للنسخ">VV80</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="ستايلي s t y l i , ا س ت ي ل ي , س ت ا ي ل ي   ا ل س ع و د ي ة">
-        <h2>كود ستايلي</h2>
-        <button class="code" data-code="EX6" title="اضغط للنسخ">EX6</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="نمشي n a m s h i , ن م ش ي   ا ل س ع و د ي ة">
-        <h2>كود نمشي</h2>
-        <button class="code" data-code="AAVP" title="اضغط للنسخ">AAVP</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="نمشي n a m s h i , ن م ش ي   ا ل س ع و د ي ة">
-        <h2>كود نمشي</h2>
-        <button class="code" data-code="CM74" title="اضغط للنسخ">CM74</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="أوزيه o z e e , ا و ز ي ه , أ و ز ي ه   ص ا ل و ن , o z e e   s a l o n">
-        <h2>كود أوزيه</h2>
-        <button class="code" data-code="OZ25" title="اضغط للنسخ">OZ25</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="فوغا كلوسيت v o g a   c l o s e t , v o g a c l o s e t">
-        <h2>كود فوغا كلوسيت</h2>
-        <button class="code" data-code="ULXP" title="اضغط للنسخ">ULXP</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="عطور ميرور m i r r o r   p e r f u m e , m i r r o r , م ي ر و ر">
-        <h2>كود عطور ميرور</h2>
-        <button class="code" data-code="EX95" title="اضغط للنسخ">EX95</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="مترو برازيل m e t r o   b r a z i l , m e t r o b r a z i l">
-        <h2>كود مترو برازيل</h2>
-        <button class="code" data-code="MN23" title="اضغط للنسخ">MN23</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="اوبشن بي o p t i o n   b , o p t i o n b , أ و ب ش ن   ب ي">
-        <h2>كود اوبشن بي</h2>
-        <button class="code" data-code="EX14" title="اضغط للنسخ">EX14</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="همه تك h e m a t e c h , ه م ة   ت ك , ه م ه ت ك">
-        <h2>كود همه تك</h2>
-        <button class="code" data-code="XX77" title="اضغط للنسخ">XX77</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="ريف r e e f , ر ي ف   ل ل ع ط و ر">
-        <h2>كود ريف</h2>
-        <button class="code" data-code="REX49" title="اضغط للنسخ">REX49</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="دار الأميرات d a r   a l   a m i r a t , د ا ر   ا ل ا م ي ر ا ت">
-        <h2>كود دار الأميرات</h2>
-        <button class="code" data-code="pp80" title="اضغط للنسخ">pp80</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="درعة d e r a a h , د ر ع ه">
-        <h2>كود درعة</h2>
-        <button class="code" data-code="am286" title="اضغط للنسخ">am286</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="ممزورلد m u m z w o r l d , م ا م ز و ر ل د">
-        <h2>كود ممزورلد</h2>
-        <button class="code" data-code="AAA284" title="اضغط للنسخ">AAA284</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="سيارتك s a y a r a   t e c h , s a y a r a t e c h">
-        <h2>كود سيارتك</h2>
-        <button class="code" data-code="MCA52" title="اضغط للنسخ">MCA52</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="فلوروز f l o r o z">
-        <h2>كود فلوروز</h2>
-        <button class="code" data-code="ex65" title="اضغط للنسخ">ex65</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="هيدرالايت h y d r a l y t e">
-        <h2>كود هيدرالايت</h2>
-        <button class="code" data-code="EXP70" title="اضغط للنسخ">EXP70</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="لونيل l u n e l">
-        <h2>كود لونيل</h2>
-        <button class="code" data-code="K19" title="اضغط للنسخ">K19</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="مزيد m z e e d">
-        <h2>كود مزيد</h2>
-        <button class="code" data-code="MZE91" title="اضغط للنسخ">MZE91</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="باسكت b a s k e t">
-        <h2>كود باسكت</h2>
-        <button class="code" data-code="EX8" title="اضغط للنسخ">EX8</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="آيا a y a , ا ي ا">
-        <h2>كود آيا</h2>
-        <button class="code" data-code="XX88" title="اضغط للنسخ">XX88</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="لبيه l a b a y h , ل ب ي ه   ل ل ا س ت ش ا ر ا ت">
-        <h2>كود لبيه</h2>
-        <button class="code" data-code="am124" title="اضغط للنسخ">am124</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="سويتر s w e a t e r">
-        <h2>كود سويتر</h2>
-        <button class="code" data-code="rOmg" title="اضغط للنسخ">rOmg</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="سويتر s w e a t e r">
-        <h2>كود سويتر</h2>
-        <button class="code" data-code="4NPV" title="اضغط للنسخ">4NPV</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="سبورتر s p o r t e r">
-        <h2>كود سبورتر</h2>
-        <button class="code" data-code="EX43" title="اضغط للنسخ">EX43</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="تريس t r a c e">
-        <h2>كود تريس</h2>
-        <button class="code" data-code="TRX31" title="اضغط للنسخ">TRX31</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="تطبيق دعوتي d a w a t i , د ع و ت ي">
-        <h2>كود تطبيق دعوتي</h2>
-        <button class="code" data-code="LA398" title="اضغط للنسخ">LA398</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="مفارش الحبيب a l h a b i b , ا ل ح ب ي ب   ل ل م ف ا ر ش">
-        <h2>كود مفارش الحبيب</h2>
-        <button class="code" data-code="LAWUiM" title="اضغط للنسخ">LAWUiM</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="بلندز b l e n d s , ب ل ن د ز   ك و ف ي">
-        <h2>كود بلندز</h2>
-        <button class="code" data-code="LA281" title="اضغط للنسخ">LA281</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="اطلبها o t l o b h a , أ ط ل ب ه ا">
-        <h2>كود اطلبها</h2>
-        <button class="code" data-code="LA333" title="اضغط للنسخ">LA333</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="شركة سالا للترفيه s a l a , س ا ل ا">
-        <h2>كود شركة سالا للترفيه</h2>
-        <button class="code" data-code="98O48KC" title="اضغط للنسخ">98O48KC</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="ايجو السياحية e g o   t r a v e l , إ ي ج و , ا ي ج و">
-        <h2>كود ايجو السياحية</h2>
-        <button class="code" data-code="LA100" title="اضغط للنسخ">LA100</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="بكه للتعليم b a k k a h , ب ك ة">
-        <h2>كود بكه للتعليم</h2>
-        <button class="code" data-code="LAA-NH7U0NQJ" title="اضغط للنسخ">LAA-NH7U0NQJ</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="محجوز m a h j o z">
-        <h2>كود محجوز</h2>
-        <button class="code" data-code="LA28" title="اضغط للنسخ">LA28</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="ultimate wellness ا ل ت م ي ت   و ي ل ن س , أ ل ت م ي ت   و ي ل ن س">
-        <h2>كود Ultimate Wellness</h2>
-        <button class="code" data-code="LA26" title="اضغط للنسخ">LA26</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="الهاون a l h a o u n">
-        <h2>كود الهاون</h2>
-        <button class="code" data-code="LA57" title="اضغط للنسخ">LA57</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="تأسيس t a s e e s , ت ا س ي س">
-        <h2>كود تأسيس</h2>
-        <button class="code" data-code="LA37" title="اضغط للنسخ">LA37</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="مجموعة طبيب t a b e e b , ط ب ي ب">
-        <h2>كود مجموعة طبيب</h2>
-        <button class="code" data-code="LA15" title="اضغط للنسخ">LA15</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="سمارت ايكو s m a r t   e c o , س م ا ر ت   إ ي ك و">
-        <h2>كود سمارت ايكو</h2>
-        <button class="code" data-code="LA4095470871" title="اضغط للنسخ">LA4095470871</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="تطبيق بينه b a y n a h , ب ي ن ه , ب ي ن ة">
-        <h2>كود تطبيق بينه</h2>
-        <button class="code" data-code="LA0167" title="اضغط للنسخ">LA0167</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="سنايير s n a y e r">
-        <h2>كود سنايير</h2>
-        <button class="code" data-code="LA98" title="اضغط للنسخ">LA98</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="شركة فاحص f a h e s , ف ا ح ص">
-        <h2>كود شركة فاحص</h2>
-        <button class="code" data-code="LA61" title="اضغط للنسخ">LA61</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="نسبة n i s b a">
-        <h2>كود نسبة</h2>
-        <button class="code" data-code="LA13" title="اضغط للنسخ">LA13</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="ديرمازون d e r m a z o n">
-        <h2>كود ديرمازون</h2>
-        <button class="code" data-code="LA122" title="اضغط للنسخ">LA122</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
-      <article class="card" data-search="بيور ان بيو p u r e   a n d   b i o , ب ي و ر   آ ن د   ب ي و">
-        <h2>كود بيور ان بيو</h2>
-        <button class="code" data-code="LA145" title="اضغط للنسخ">LA145</button>
-        <p class="hint">اضغط على الكود وبينسخ تلقائيًا</p>
-      </article>
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Poppins,system-ui,sans-serif;background:#f4f6fb;color:#10261C;line-height:1.75}
+.topbar{background:#172B4D;color:#C8F169;text-align:center;padding:7px 12px;font-size:.9rem}.topbar a{color:#F5C542;font-weight:800;text-decoration:none}
+header{background:#fff;border-bottom:1px solid #e4e8f4;position:sticky;top:0;z-index:5}
+.bar{max-width:1140px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.bar img{width:48px;height:48px;border-radius:12px}.brand{font-weight:900;font-size:1.2rem;line-height:1.2}.brand small{display:block;color:#7a83a3;font-weight:600;font-size:.75rem}
+nav{margin-inline-start:auto;display:flex;gap:18px;align-items:center}nav a{color:#172B4D;text-decoration:none;font-weight:700}
+.botbtn{background:#F5C542;color:#172B4D!important;padding:8px 18px;border-radius:999px}
+.hero{background:linear-gradient(120deg,#172B4D 0%,#172B4D 60%,#172B4D 100%);color:#fff;padding:52px 16px 46px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:2.2rem}.hero p{color:#E8FFF3;max-width:680px;margin:0 auto 24px;font-size:1.1rem}
+.search{max-width:620px;margin:auto;display:flex;background:#fff;border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.search input{flex:1;border:0;outline:0;font-size:1.05rem;padding:12px 16px;font-family:inherit;border-radius:12px;min-width:0}
+.search span{background:#F5C542;color:#172B4D;font-weight:900;border-radius:12px;padding:12px 26px}
+.stats{display:flex;gap:28px;justify-content:center;margin-top:26px;flex-wrap:wrap}.stats b{font-size:1.4rem;display:block}.stats span{color:#C8F169;font-size:.9rem}
+main{max-width:1140px;margin:auto;padding:30px 16px 16px}
+h2{font-size:1.5rem;margin:34px 0 6px}.sub{color:#7a83a3;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid #e4e8f4;border-radius:16px;padding:16px 8px;text-align:center;color:#10261C;text-decoration:none;font-weight:800}
+.tlogo{width:52px;height:52px;border-radius:50%;color:#fff;font-size:1.4rem;font-weight:900;display:grid;place-items:center;margin:0 auto 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:#fff;border:1px solid #dfe3f2;border-radius:999px;padding:7px 18px;cursor:pointer;font-weight:700;font-family:inherit}
+.chip.on{background:#172B4D;color:#fff}
+.row{background:#fff;border:1px solid #e4e8f4;border-radius:18px;padding:16px;display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.logo{width:72px;height:72px;flex:none;border-radius:16px;color:#fff;font-size:1.9rem;font-weight:900;display:grid;place-items:center}
+.info{flex:1;min-width:0}.info h3{margin:0;font-size:1.15rem}.info p{margin:2px 0;color:#5b6486}
+.meta{display:flex;gap:14px;color:#8a92b2;font-size:.85rem;flex-wrap:wrap}.verified{color:#0a8a5f;font-weight:800}
+.act{text-align:center;flex:none}.code{background:#172B4D;color:#F5C542;border:0;font-weight:900;font-size:1.2rem;letter-spacing:1px;padding:13px 26px;border-radius:12px;cursor:pointer;direction:ltr;font-family:inherit;display:block}
+.code:active{transform:scale(.97)}.shop{display:inline-block;margin-top:8px;color:#172B4D;font-weight:800;text-decoration:none;font-size:.9rem}
+.season{background:linear-gradient(120deg,#0f3d2e,#176b4d);color:#fff;border-radius:20px;padding:28px;text-align:center}
+.season a{background:#F5C542;color:#172B4D;font-weight:900;padding:10px 24px;border-radius:999px;text-decoration:none;display:inline-block;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:#fff;border:1px solid #e4e8f4;border-radius:18px;padding:20px}.step b{font-size:1.6rem;color:#172B4D}
+.faq{background:#fff;border:1px solid #e4e8f4;border-radius:18px;padding:6px 22px}
+footer{background:#172B4D;color:#C8F169;margin-top:44px}
+.foot{max-width:1140px;margin:auto;padding:34px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+footer a{color:#F5C542;text-decoration:none;display:block;margin:6px 0}footer h4{color:#fff;margin:0 0 10px}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:fit-content;background:#17203a;color:#fff;font-weight:700;padding:10px 22px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}.empty{display:none;text-align:center;color:#7a83a3;padding:30px}
+@media(max-width:640px){nav a:not(.botbtn){display:none}.hero h1{font-size:1.7rem}.row{flex-wrap:wrap}.logo{width:56px;height:56px}.act{width:100%}.code{width:100%}}
+.store{background:#f1f2f6;border-radius:22px;margin-bottom:14px;overflow:hidden}
+.store-head{width:100%;background:none;border:0;display:flex;align-items:center;gap:16px;padding:18px 20px;cursor:pointer;font-family:inherit;text-align:right}
+.slogo{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.slogo.letter{color:#fff;font-size:2rem;font-weight:900;display:grid;place-items:center}
+.sname{font-size:1.35rem;font-weight:900;color:#10261C}
+.scount{margin-inline-start:auto;color:#10261C;font-size:1.05rem;text-align:left;line-height:1.5}
+.chev{font-size:1.8rem;color:#10261C;transition:transform .25s}
+.store.open .chev{transform:rotate(-90deg)}
+.store-body{display:none;padding:0 20px 20px}
+.store.open .store-body{display:block}
+.store-body p{color:#5b6486;margin:0 0 12px}
+.codes{display:flex;gap:10px;flex-wrap:wrap}
+.codes .code{flex:1;min-width:150px}
+.coupon{background:#fff;border:2px dashed #F5C542;border-radius:18px;padding:16px;margin-bottom:12px;position:relative}
+.coupon h4{margin:4px 0;font-size:1.15rem}.badge{color:#d6336c;font-weight:800;font-size:.85rem}
+.coupon .verified{color:#0a8a5f;font-weight:700;margin:0 0 12px}
+.show{background:#F5C542;color:#172B4D;border:0;font-weight:900;padding:12px 26px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:1rem}
+.sheet-wrap{position:fixed;inset:0;background:rgba(20,16,40,.55);display:none;z-index:20}
+.sheet-wrap.on{display:block}
+.sheet{position:absolute;bottom:0;inset-inline:0;background:#fff;border-radius:26px 26px 0 0;padding:22px;text-align:center;max-width:640px;margin:auto}
+.sheet img{width:84px;height:84px;border-radius:18px;object-fit:contain}
+.sheet h3{margin:10px 0}
+.sheet .dashed{border:2px dashed #b9bed6;border-radius:14px;padding:16px;font-size:1.7rem;font-weight:900;letter-spacing:2px;direction:ltr;cursor:pointer;margin:14px 0}
+.sheet .go{width:100%;background:#F5C542;color:#172B4D;border:0;font-weight:900;font-size:1.1rem;padding:15px;border-radius:14px;cursor:pointer;font-family:inherit}
+.sheet .close{position:absolute;top:14px;inset-inline-end:16px;background:#f1f2f6;border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+.fb{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.fb button{background:#f1f2f6;border:0;border-radius:12px;padding:10px 26px;font-weight:800;cursor:pointer;font-family:inherit}
+.search-wrap{max-width:620px;margin:auto;position:relative}
+.search-wrap .search{max-width:none}
+.sugg{position:absolute;top:calc(100% + 8px);inset-inline:0;background:#fff;color:#10261C;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);overflow:hidden;display:none;text-align:right;z-index:6}
+.sugg.on{display:block}
+.sugg button{width:100%;background:none;border:0;display:flex;justify-content:space-between;padding:13px 18px;cursor:pointer;font-family:inherit;font-weight:700;font-size:1rem}
+.sugg button:hover{background:#f4f6fb}.sugg small{color:#7a83a3}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"كودانة","url":"https://feehcode.github.io/","inLanguage":"ar","potentialAction":{"@type":"SearchAction","target":"https://feehcode.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل أكواد الخصم مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، كل الأكواد مجانية وجاهزة للنسخ بضغطة."}},{"@type":"Question","name":"كيف أستخدم كود الخصم؟","acceptedAnswer":{"@type":"Answer","text":"اانسخ الكود والصقه في خانة كود الخصم بصفحة الدفع في المتجر وتأكد أن المبلغ نقص قبل تأكيد الطلب."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet"></head><body>
+<div class="topbar">🌙 أكواد رمضان 2027 جاهزة من الحين — <a href="/ramadan.html">تصفحها</a></div>
+<header><div class="bar"><img src="logo.webp" alt="شعار كودانة"><span class="brand">كودانة | KODANA<small>قبل لا تشتري… مرّ كودانة</small></span>
+<nav><a href="/">الرئيسية</a><a href="/blog/">المدونة</a><a href="/ramadan.html">رمضان</a><a href="https://t.me/feehcode">القناة</a><a class="botbtn" href="https://t.me/feehcode_bot">البوت</a></nav></div></header>
+<section class="hero"><h1>قبل لا تشتري… مرّ كودانة</h1>
+<div class="search-wrap"><div class="search"><input id="q" type="search" placeholder="ابحث عن الكوبونات والمتاجر" autocomplete="off"><span>ابحث</span></div><div class="sugg" id="sugg"></div></div>
+<div class="stats"><div><b>44</b><span>متجر</span></div><div><b>50</b><span>كود خصم</span></div><div><b>بضغطة</b><span>انسخ الكود</span></div><div><b>24 ساعة</b><span>البوت يرد عليك</span></div></div></section>
+<main>
+<h2>متاجر مشهورة</h2><p class="sub">اضغط المتجر وبتطلع لك أكواده</p>
+<div class="tiles"><a class="tile" href="#codes" data-q="نون"><span class="tlogo" style="background:#10b981">ن</span>نون</a>
+<a class="tile" href="#codes" data-q="نايس ون"><span class="tlogo" style="background:#172B4D">ن</span>نايس ون</a>
+<a class="tile" href="#codes" data-q="ستايلي"><span class="tlogo" style="background:#10b981">س</span>ستايلي</a>
+<a class="tile" href="#codes" data-q="نمشي"><span class="tlogo" style="background:#f59e0b">ن</span>نمشي</a>
+<a class="tile" href="#codes" data-q="أوزيه"><span class="tlogo" style="background:#6366f1">أ</span>أوزيه</a>
+<a class="tile" href="#codes" data-q="فوغا كلوسيت"><span class="tlogo" style="background:#172B4D">ف</span>فوغا كلوسيت</a>
+<a class="tile" href="#codes" data-q="عطور ميرور"><span class="tlogo" style="background:#ec4899">ع</span>عطور ميرور</a>
+<a class="tile" href="#codes" data-q="مترو برازيل"><span class="tlogo" style="background:#172B4D">م</span>مترو برازيل</a>
+<a class="tile" href="#codes" data-q="اوبشن بي"><span class="tlogo" style="background:#0ea5e9">ا</span>اوبشن بي</a>
+<a class="tile" href="#codes" data-q="همه تك"><span class="tlogo" style="background:#172B4D">ه</span>همه تك</a>
+<a class="tile" href="#codes" data-q="ريف"><span class="tlogo" style="background:#10b981">ر</span>ريف</a>
+<a class="tile" href="#codes" data-q="دار الأميرات"><span class="tlogo" style="background:#6366f1">د</span>دار الأميرات</a>
+</div>
+<h2 id="codes">أحدث أكواد الخصم</h2><p class="sub">كل الأكواد جاهزة للنسخ بضغطة، انسخها بضغطة واستخدمها عند الدفع</p>
+<div class="chips" id="chips"></div>
+<div id="list"><article class="store" data-search="نون noon,نون السعودية" data-cat="تسوق شامل">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=noon.com&sz=128" alt="شعار نون" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#10b981&quot;>ن</span>'"><span class="sname">نون</span><span class="scount">5 أكواد متوفرة</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نون" data-code="AAFV" data-url="https://s.noon.com/FSxOyEG5OzY" data-logo="https://www.google.com/s2/favicons?domain=noon.com&sz=128">اظهر الكود</button></div><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نون" data-code="LA604" data-url="https://s.noon.com/FSxOyEG5OzY" data-logo="https://www.google.com/s2/favicons?domain=noon.com&sz=128">اظهر الكود</button></div><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نون" data-code="SSAS" data-url="https://s.noon.com/FSxOyEG5OzY" data-logo="https://www.google.com/s2/favicons?domain=noon.com&sz=128">اظهر الكود</button></div><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نون" data-code="SMAR" data-url="https://s.noon.com/FSxOyEG5OzY" data-logo="https://www.google.com/s2/favicons?domain=noon.com&sz=128">اظهر الكود</button></div><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نون" data-code="SAAR" data-url="https://s.noon.com/FSxOyEG5OzY" data-logo="https://www.google.com/s2/favicons?domain=noon.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="نايس ون nice one,niceone,نايس ون السعودية" data-cat="جمال وعناية">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=niceonesa.com&sz=128" alt="شعار نايس ون" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#172B4D&quot;>ن</span>'"><span class="sname">نايس ون</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نايس ون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نايس ون" data-code="VV80" data-url="https://niceonesa.com" data-logo="https://www.google.com/s2/favicons?domain=niceonesa.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="ستايلي styli,استيلي,ستايلي السعودية" data-cat="أزياء">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=styli.com&sz=128" alt="شعار ستايلي" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#10b981&quot;>س</span>'"><span class="sname">ستايلي</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم ستايلي</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="ستايلي" data-code="EX6" data-url="https://stylishop.com/sa/ar" data-logo="https://www.google.com/s2/favicons?domain=styli.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="نمشي namshi,نمشي السعودية" data-cat="أزياء">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=namshi.com&sz=128" alt="شعار نمشي" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#f59e0b&quot;>ن</span>'"><span class="sname">نمشي</span><span class="scount">2 أكواد متوفرة</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نمشي</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نمشي" data-code="AAVP" data-url="https://www.namshi.com" data-logo="https://www.google.com/s2/favicons?domain=namshi.com&sz=128">اظهر الكود</button></div><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نمشي</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نمشي" data-code="CM74" data-url="https://www.namshi.com" data-logo="https://www.google.com/s2/favicons?domain=namshi.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="أوزيه ozee,اوزيه,أوزيه صالون,ozee salon" data-cat="جمال وعناية">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=ozee.com&sz=128" alt="شعار أوزيه" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#6366f1&quot;>أ</span>'"><span class="sname">أوزيه</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم أوزيه</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="أوزيه" data-code="OZ25" data-url="https://ozeesalon.com" data-logo="https://www.google.com/s2/favicons?domain=ozee.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="فوغا كلوسيت voga closet,vogacloset" data-cat="أزياء">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=vogacloset.com&sz=128" alt="شعار فوغا كلوسيت" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#172B4D&quot;>ف</span>'"><span class="sname">فوغا كلوسيت</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم فوغا كلوسيت</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="فوغا كلوسيت" data-code="ULXP" data-url="" data-logo="https://www.google.com/s2/favicons?domain=vogacloset.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="عطور ميرور mirror perfume,mirror,ميرور" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ec4899">ع</span><span class="sname">عطور ميرور</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم عطور ميرور</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="عطور ميرور" data-code="EX95" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="مترو برازيل metro brazil,metrobrazil" data-cat="أزياء">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=metrobrazil.com&sz=128" alt="شعار مترو برازيل" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#172B4D&quot;>م</span>'"><span class="sname">مترو برازيل</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم مترو برازيل</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="مترو برازيل" data-code="MN23" data-url="" data-logo="https://www.google.com/s2/favicons?domain=metrobrazil.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="اوبشن بي option b,optionb,أوبشن بي" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#0ea5e9">ا</span><span class="sname">اوبشن بي</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم اوبشن بي</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="اوبشن بي" data-code="EX14" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="همه تك hematech,همة تك,همهتك" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">ه</span><span class="sname">همه تك</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم همه تك</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="همه تك" data-code="XX77" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="ريف reef,ريف للعطور" data-cat="جمال وعناية">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=reeef.com&sz=128" alt="شعار ريف" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#10b981&quot;>ر</span>'"><span class="sname">ريف</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم ريف</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="ريف" data-code="REX49" data-url="" data-logo="https://www.google.com/s2/favicons?domain=reeef.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="دار الأميرات dar al amirat,دار الاميرات" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#6366f1">د</span><span class="sname">دار الأميرات</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم دار الأميرات</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="دار الأميرات" data-code="pp80" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="درعة deraah,درعه" data-cat="جمال وعناية">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=deraah.com.sa&sz=128" alt="شعار درعة" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#ec4899&quot;>د</span>'"><span class="sname">درعة</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم درعة</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="درعة" data-code="am286" data-url="" data-logo="https://www.google.com/s2/favicons?domain=deraah.com.sa&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="ممزورلد mumzworld,مامزورلد" data-cat="أطفال">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=mumzworld.com&sz=128" alt="شعار ممزورلد" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#172B4D&quot;>م</span>'"><span class="sname">ممزورلد</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم ممزورلد</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="ممزورلد" data-code="AAA284" data-url="" data-logo="https://www.google.com/s2/favicons?domain=mumzworld.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="سيارتك sayara tech,sayaratech" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ec4899">س</span><span class="sname">سيارتك</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم سيارتك</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="سيارتك" data-code="MCA52" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="فلوروز floroz" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">ف</span><span class="sname">فلوروز</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم فلوروز</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="فلوروز" data-code="ex65" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="هيدرالايت hydralyte" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#14b8a6">ه</span><span class="sname">هيدرالايت</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم هيدرالايت</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="هيدرالايت" data-code="EXP70" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="لونيل lunel" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">ل</span><span class="sname">لونيل</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم لونيل</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="لونيل" data-code="K19" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="مزيد mzeed" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">م</span><span class="sname">مزيد</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم مزيد</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="مزيد" data-code="MZE91" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="باسكت basket" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#14b8a6">ب</span><span class="sname">باسكت</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم باسكت</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="باسكت" data-code="EX8" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="آيا aya,ايا" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#0ea5e9">آ</span><span class="sname">آيا</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم آيا</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="آيا" data-code="XX88" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="لبيه labayh,لبيه للاستشارات" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ef4444">ل</span><span class="sname">لبيه</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم لبيه</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="لبيه" data-code="am124" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="سويتر sweater" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">س</span><span class="sname">سويتر</span><span class="scount">2 أكواد متوفرة</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم سويتر</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="سويتر" data-code="rOmg" data-url="" data-logo="">اظهر الكود</button></div><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم سويتر</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="سويتر" data-code="4NPV" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="سبورتر sporter" data-cat="رياضة">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=sporter.com&sz=128" alt="شعار سبورتر" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#14b8a6&quot;>س</span>'"><span class="sname">سبورتر</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم سبورتر</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="سبورتر" data-code="EX43" data-url="" data-logo="https://www.google.com/s2/favicons?domain=sporter.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="تريس trace" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">ت</span><span class="sname">تريس</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم تريس</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="تريس" data-code="TRX31" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="تطبيق دعوتي dawati,دعوتي" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#f59e0b">ت</span><span class="sname">تطبيق دعوتي</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم تطبيق دعوتي</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="تطبيق دعوتي" data-code="LA398" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="مفارش الحبيب alhabib,الحبيب للمفارش" data-cat="منزل">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=alhabibshop.com&sz=128" alt="شعار مفارش الحبيب" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#10b981&quot;>م</span>'"><span class="sname">مفارش الحبيب</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم مفارش الحبيب</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="مفارش الحبيب" data-code="LAWUiM" data-url="" data-logo="https://www.google.com/s2/favicons?domain=alhabibshop.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="بلندز blends,بلندز كوفي" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#0ea5e9">ب</span><span class="sname">بلندز</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم بلندز</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="بلندز" data-code="LA281" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="اطلبها otlobha,أطلبها" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">ا</span><span class="sname">اطلبها</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم اطلبها</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="اطلبها" data-code="LA333" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="شركة سالا للترفيه sala,سالا" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#0ea5e9">ش</span><span class="sname">شركة سالا للترفيه</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم شركة سالا للترفيه</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="شركة سالا للترفيه" data-code="98O48KC" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="ايجو السياحية ego travel,إيجو,ايجو" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#10b981">ا</span><span class="sname">ايجو السياحية</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم ايجو السياحية</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="ايجو السياحية" data-code="LA100" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="بكه للتعليم bakkah,بكة" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">ب</span><span class="sname">بكه للتعليم</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم بكه للتعليم</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="بكه للتعليم" data-code="LAA-NH7U0NQJ" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="محجوز mahjoz" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#172B4D">م</span><span class="sname">محجوز</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم محجوز</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="محجوز" data-code="LA28" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="ultimate wellness التميت ويلنس,ألتميت ويلنس" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ec4899">U</span><span class="sname">Ultimate Wellness</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم Ultimate Wellness</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="Ultimate Wellness" data-code="LA26" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="الهاون alhaoun" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#14b8a6">ا</span><span class="sname">الهاون</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم الهاون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="الهاون" data-code="LA57" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="تأسيس tasees,تاسيس" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ef4444">ت</span><span class="sname">تأسيس</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم تأسيس</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="تأسيس" data-code="LA37" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="مجموعة طبيب tabeeb,طبيب" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#f59e0b">م</span><span class="sname">مجموعة طبيب</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم مجموعة طبيب</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="مجموعة طبيب" data-code="LA15" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="سمارت ايكو smart eco,سمارت إيكو" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#6366f1">س</span><span class="sname">سمارت ايكو</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم سمارت ايكو</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="سمارت ايكو" data-code="LA4095470871" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="تطبيق بينه baynah,بينه,بينة" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#10b981">ت</span><span class="sname">تطبيق بينه</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم تطبيق بينه</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="تطبيق بينه" data-code="LA0167" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="سنايير snayer" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ef4444">س</span><span class="sname">سنايير</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم سنايير</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="سنايير" data-code="LA98" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="شركة فاحص fahes,فاحص" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#0ea5e9">ش</span><span class="sname">شركة فاحص</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم شركة فاحص</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="شركة فاحص" data-code="LA61" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="نسبة nisba" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ec4899">ن</span><span class="sname">نسبة</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم نسبة</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="نسبة" data-code="LA13" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+<article class="store" data-search="ديرمازون dermazon" data-cat="جمال وعناية">
+<button class="store-head" aria-expanded="false"><img class="slogo" src="https://www.google.com/s2/favicons?domain=dermazone.com&sz=128" alt="شعار ديرمازون" loading="lazy" onerror="this.outerHTML='<span class=&quot;slogo letter&quot; style=&quot;background:#6366f1&quot;>د</span>'"><span class="sname">ديرمازون</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم ديرمازون</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="ديرمازون" data-code="LA122" data-url="" data-logo="https://www.google.com/s2/favicons?domain=dermazone.com&sz=128">اظهر الكود</button></div></div></article>
+<article class="store" data-search="بيور ان بيو pure and bio,بيور آند بيو" data-cat="متاجر">
+<button class="store-head" aria-expanded="false"><span class="slogo letter" style="background:#ec4899">ب</span><span class="sname">بيور ان بيو</span><span class="scount">كود واحد متوفر</span><span class="chev">‹</span></button>
+<div class="store-body"><div class="coupon"><span class="badge">✨ جديد</span><h4>كود خصم بيور ان بيو</h4>
+<p class="verified">✓ كود جاهز للنسخ بضغطة</p>
+<button class="show" data-store="بيور ان بيو" data-code="LA145" data-url="" data-logo="">اظهر الكود</button></div></div></article>
+</div>
+<p class="empty" id="empty">ما لقينا متجر بهالاسم، جرّب البوت على تليقرام واكتب اسم المتجر هناك.</p>
+<h2>عروض المواسم</h2>
+<div class="season"><h3 style="margin:0;font-size:1.4rem">🌙 أكواد خصم رمضان 2027</h3><p>مقاضي رمضان وملابس العيد والهدايا من أشهر المتاجر، بأكواد جاهزة للنسخ.</p><a href="/ramadan.html">تصفح أكواد رمضان</a></div>
+<h2>كيف توفر معنا؟</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>ابحث عن متجرك</h3><p>اكتب اسم المتجر بالبحث أو تصفح الفئات.</p></div>
+<div class="step"><b>2</b><h3>اانسخ الكود</h3><p>اضغط الكود وبينسخ تلقائيًا بدون كتابة.</p></div>
+<div class="step"><b>3</b><h3>الصقه عند الدفع</h3><p>حطه بخانة كود الخصم بصفحة الدفع بالمتجر.</p></div>
+<div class="step"><b>4</b><h3>وفّر</h3><p>تأكد أن المبلغ نقص، وكمل طلبك بسعر أقل.</p></div>
+</div>
+<h2>أسئلة شائعة</h2>
+<div class="faq">
+<h3>هل الأكواد مجانية؟</h3><p>ايه، كل الأكواد عندنا مجانية، انسخ واستخدم مباشرة.</p>
+<h3>وش أسوي إذا ما اشتغل الكود؟</h3><p>جرّب كود ثاني لنفس المتجر إن وجد، وبعض المنتجات المخفضة قد تكون مستثناة حسب شروط المتجر وقت الشراء.</p>
+<h3>كيف ألقى كود متجر مو موجود؟</h3><p>اكتب اسم المتجر في بوتنا على تليقرام، وإذا ما عندنا كوده تقدر تطلب إضافته من نفس البوت.</p>
+<h3>هل أقدر أستخدم كودين مع بعض؟</h3><p>عادة المتاجر تقبل كودًا واحدًا بالطلب، فاختر اللي يعطيك أكبر توفير.</p>
+</div>
+<h2>أكواد خصم أشهر المتاجر السعودية</h2>
+<div class="faq"><p>جمعنا لك في «كودانة» أكواد خصم وكوبونات أشهر المتاجر السعودية والخليجية في مكان واحد: <a href="/blog/noon-coupon-code.html">كود خصم نون</a>، <a href="/blog/namshi-coupon-code.html">كود خصم نمشي</a>، <a href="/blog/nice-one-coupon-code.html">كود خصم نايس ون</a>، <a href="/blog/styli-coupon-code.html">كود خصم ستايلي</a>، <a href="/blog/reef-coupon-code.html">كود خصم ريف</a>، و<a href="/blog/deraah-coupon-code.html">كود خصم درعة</a>. كل كود جاهز للنسخ بضغطة، وتقدر تقرأ شرح طريقة استخدامه ونصائح التوفير في مقال كل متجر بالمدونة، أو تكتب اسم المتجر في بوتنا على تليقرام ويرد عليك بأكواده مباشرة.</p></div>
+<h2>ليش «كودانة» أفضل موقع أكواد خصم؟</h2>
+<div class="faq"><p>لأننا نجمع أكواد خصم أشهر المتاجر السعودية والخليجية في مكان واحد سريع وخفيف، وكل كود جاهز للنسخ بضغطة بدون تسجيل وبدون خطوات زايدة. عندنا أكواد نون ونمشي ونايس ون وستايلي وريف ودرعة وممزورلد وغيرها، وكل متجر له صفحة مستقلة فيها أكواده وشرح طريقة استخدامها وأسئلة شائعة، عشان تلقى كودك بسرعة وتوفّر على كل طلب.</p>
+<h3>كيف تستخدم أكواد الخصم بطريقة صحيحة؟</h3><p>ابحث عن متجرك، اانسخ الكود بضغطة، والصقه في خانة كود الخصم بصفحة الدفع قبل تأكيد الطلب، وتأكد أن المبلغ نقص. إذا ما اشتغل كود، جرّب كودًا آخر لنفس المتجر من صفحته عندنا.</p>
+<h3>وش الفرق بين كود الخصم والكوبون؟</h3><p>الكلمتين لنفس الشي تقريبًا: رمز تدخله عند الدفع فينقص من مبلغ طلبك أو يعطيك ميزة مثل شحن مجاني، حسب شروط المتجر.</p></div>
 </main>
-<p class="tip">💡 سر صغير: أغلب المتاجر تدلّع الحسابات الجديدة بخصم أكبر، فإذا ما عندك حساب بالمتجر سوِّ واحد وخذ أكبر استفادة من الكود.</p>
-<section class="tip" style="text-align:right">
-  <h2>كيف أستخدم كود الخصم؟</h2>
-  <p>انسخ الكود بالضغط عليه، ثم الصقه في خانة كود الخصم أو الكوبون في صفحة الدفع بالمتجر قبل إتمام الطلب.</p>
-  <h2>وين ألقى كود متجر مو موجود هنا؟</h2>
-  <p>اكتب اسم المتجر بالعربية أو بالإنجليزية في بوت «فيه كود خصم؟» على تليقرام، وإذا ما لقيناه تقدر تطلب إضافته من البوت نفسه.</p>
-</section>
-<footer>فيه كود خصم؟ — أكواد خصم وكوبونات للمتاجر السعودية والخليجية · <a href="/blog/" style="color:#ffd23f">المدونة</a> · <a href="https://t.me/feehcode_bot" style="color:#ffd23f">@feehcode_bot</a></footer>
-<div class="toast" id="toast">اننسخ الكود ✅</div>
+<footer><div class="foot">
+<div><h4>أشهر المتاجر</h4><a href="/store/noon.html">كود خصم نون</a><a href="/store/nice-one.html">كود خصم نايس ون</a><a href="/store/styli.html">كود خصم ستايلي</a><a href="/store/namshi.html">كود خصم نمشي</a><a href="/store/voga-closet.html">كود خصم فوغا كلوسيت</a><a href="/store/reef.html">كود خصم ريف</a><a href="/store/deraah.html">كود خصم درعة</a><a href="/store/mumzworld.html">كود خصم ممزورلد</a><a href="/store/sporter.html">كود خصم سبورتر</a><a href="/store/ozee.html">كود خصم أوزيه</a></div>
+<div><h4>عروض المناسبات</h4><a href="/stores.html">جميع المتاجر</a><a href="/ramadan.html">عروض رمضان</a><a href="/white-friday.html">عروض الجمعة البيضاء</a><a href="/singles-day.html">عروض 11.11</a><a href="/double-day.html">عروض 12.12</a><a href="/national-day.html">عروض اليوم الوطني</a><a href="/founding-day.html">عروض يوم التأسيس</a><a href="/eid.html">عروض العيد</a><a href="/back-to-school.html">عروض العودة للمدارس</a><a href="/mothers-day.html">عروض يوم الأم</a><a href="/summer-sale.html">تخفيضات الصيف</a><a href="/winter-sale.html">تخفيضات الشتاء</a><a href="/new-year.html">عروض رأس السنة</a><a href="/graduation.html">عروض التخرج</a></div>
+<div><h4>الفئات</h4><a href="/category/shopping.html">أكواد تسوق شامل</a><a href="/category/fashion.html">أكواد أزياء وموضة</a><a href="/category/beauty.html">أكواد جمال وعناية</a><a href="/category/kids.html">أكواد أطفال وأمومة</a><a href="/category/home.html">أكواد منزل ومفروشات</a><a href="/category/sports-health.html">أكواد رياضة وصحة</a><a href="/category/services.html">أكواد خدمات وتطبيقات</a></div>
+<div><h4>معلومات كودانة</h4><a href="/">عن الموقع</a><a href="/blog/">المدونة</a><a href="https://t.me/feehcode">تواصل معنا</a></div>
+<div><h4>لا تفوت أي عرض أبدًا</h4><a href="https://t.me/feehcode_bot">بوت تليقرام</a><a href="https://t.me/feehcode">قناة تليقرام</a><a href="https://x.com/feehcode">حسابنا على X</a><a href="https://www.instagram.com/feehcode">إنستقرام</a><a href="https://www.tiktok.com/@feehcode">تيك توك</a><a href="https://www.youtube.com/@feehcode">يوتيوب</a><a href="https://www.facebook.com/feehcode">فيسبوك</a></div>
+</div></footer>
+<div class="toast" id="toast">انانسخ الكود ✅</div>
 <script>
-  const toast = document.getElementById('toast');
-  document.querySelectorAll('.code').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      let ok = false;
-      try { await navigator.clipboard.writeText(btn.dataset.code); ok = true; }
-      catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = btn.dataset.code; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { ok = document.execCommand('copy'); } catch (e2) {}
-        ta.remove();
-      }
-      toast.textContent = ok ? 'اننسخ الكود ✅' : 'انسخ الكود يدويًا';
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), ok ? 1600 : 2600);
-    });
-  });
-  const search = document.getElementById('search');
-  search.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
-    document.querySelectorAll('.card').forEach(card => {
-      card.style.display = card.dataset.search.includes(q) ? '' : 'none';
-    });
-  });
-</script>
-</body>
-</html>
+const toast=document.getElementById('toast');
+document.querySelectorAll('.code').forEach(b=>b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(b.dataset.code);ok=true;}catch(e){const t=document.createElement('textarea');t.value=b.dataset.code;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy');}catch(e2){}t.remove();}toast.textContent=ok?'انانسخ الكود ✅':'اانسخ الكود يدويًا';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600);}));
+const cards=[...document.querySelectorAll('.store')],q=document.getElementById('q'),empty=document.getElementById('empty');
+let cat='الكل';
+const cats=['الكل',...new Set(cards.map(c=>c.dataset.cat))];
+const chips=document.getElementById('chips');
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='الكل'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));apply();};chips.appendChild(b);});
+function apply(){const v=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const show=(cat==='الكل'||c.dataset.cat===cat)&&(!v||c.dataset.search.includes(v));c.style.display=show?'':'none';if(show)n++;});empty.style.display=n?'none':'block';}
+q.addEventListener('input',apply);
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{q.value=t.dataset.q;apply();}));
+</script></body></html>
