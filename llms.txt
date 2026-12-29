@@ -1,0 +1,10 @@
+# KODANA | كودانة
+> قبل لا تشتري… مرّ كودانة. مصدر أكواد خصم وعروض المتاجر السعودية، 44 متجرًا و50 كودًا جاهزًا للنسخ بضغطة.
+## الصفحات الرئيسية
+- [الرئيسية](https://feehcode.github.io/)
+- [جميع المتاجر](https://feehcode.github.io/stores.html)
+- [المدونة](https://feehcode.github.io/blog/)
+- [كود خصم نون](https://feehcode.github.io/store/noon.html)
+- [كود خصم نمشي](https://feehcode.github.io/store/namshi.html)
+- [كود خصم نايس ون](https://feehcode.github.io/store/nice-one.html)
+- [كود خصم ستايلي](https://feehcode.github.io/store/styli.html)
